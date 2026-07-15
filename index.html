@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="Sylveris NeuroLab - Free online cognitive tests: reaction time, memory, color vision, number memory, Stroop effect, and sound direction. Test your brain performance instantly.">
+<meta name="keywords" content="reaction time test, memory test, cognitive test, brain test, color vision test, Stroop test, sound direction test, online cognitive assessment, free brain games, mental speed test">
+<meta name="author" content="Sylveris">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Sylveris NeuroLab - Free Online Cognitive Tests">
+<meta property="og:description" content="Test your reaction time, memory, color vision, and more. Free online cognitive assessment tools.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://neurolab.sylveris.top">
+<meta property="og:image" content="https://neurolab.sylveris.top/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sylveris NeuroLab - Free Online Cognitive Tests">
+<meta name="twitter:description" content="Test your reaction time, memory, color vision, and more. Free online cognitive assessment tools.">
+<meta name="twitter:image" content="https://neurolab.sylveris.top/og-image.png">
+<link rel="canonical" href="https://neurolab.sylveris.top">
+<title>Sylveris NeuroLab - Free Online Cognitive Tests | Reaction Time, Memory & More</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Sylveris NeuroLab",
+  "url": "https://neurolab.sylveris.top",
+  "description": "Free online cognitive tests including reaction time, memory, color vision, Stroop effect, and sound direction tests.",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://neurolab.sylveris.top/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sylveris NeuroLab",
+  "applicationCategory": "HealthApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "ratingCount": "1250"
+  },
+  "featureList": "Reaction Time Test, Memory Sequence Test, Color Vision Test, Number Memory Test, Stroop Effect Test, Sound Direction Test"
+}
+</script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
+      },
+      colors: {
+        brand: {
+          50: '#f0f4ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc',
+          400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca',
+          800: '#3730a3', 900: '#312e81',
+        },
+        surface: {
+          50: '#fafbfc', 100: '#f4f5f7', 200: '#e8eaed', 300: '#d1d5db',
+          400: '#9ca3af', 500: '#6b7280', 600: '#4b5563', 700: '#374151',
+          800: '#1f2937', 900: '#111827',
+        }
+      }
+    }
+  }
+}
+</script>
+<style>
+* { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; }
+body { font-family: 'Inter', system-ui, sans-serif; background: #f4f5f7; color: #1f2937; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.reaction-test {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  cursor: pointer; user-select: none; -webkit-user-select: none;
+}
+.reaction-test.state-idle { background-color: #2d9cdb; }
+.reaction-test.state-waiting { background-color: #ce2029; }
+.reaction-test.state-ready { background-color: #4caf50; }
+.reaction-test.state-result { background-color: #2d9cdb; }
+.reaction-test.state-early { background-color: #ce2029; }
+
+@keyframes countIn {
+  0% { transform: scale(2); opacity: 0; }
+  50% { transform: scale(0.9); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.count-in { animation: countIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.shake { animation: shake 0.4s ease-in-out; }
+
+.mode-card {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 2px solid transparent;
+}
+.mode-card:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+.mode-card.active {
+  border-color: var(--accent-color);
+  background: white;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.lang-dropdown {
+  position: absolute; top: 100%; right: 0; margin-top: 8px;
+  background: white; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  border: 1px solid #e8eaed; overflow: hidden; min-width: 160px;
+  opacity: 0; transform: translateY(-10px); pointer-events: none;
+  transition: all 0.2s ease; z-index: 100;
+}
+.lang-dropdown.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.lang-item { padding: 10px 16px; cursor: pointer; font-size: 14px; transition: background 0.15s; }
+.lang-item:hover { background: #f4f5f7; }
+.lang-item.active { color: #4f46e5; font-weight: 600; }
+
+.stroop-text { font-weight: 900; letter-spacing: 0.05em; }
+.number-flash { font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: 0.1em; }
+
+.audio-bar {
+  width: 4px; border-radius: 2px;
+  background: linear-gradient(to top, var(--accent-color), transparent);
+  animation: audioBar 0.5s ease-in-out infinite alternate;
+}
+@keyframes audioBar {
+  from { height: 8px; opacity: 0.4; }
+  to { height: 40px; opacity: 1; }
+}
+
+.test-btn {
+  padding: 14px 32px; border-radius: 12px; font-weight: 600; font-size: 15px;
+  transition: all 0.2s ease; border: none; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.test-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+.test-btn:active { transform: scale(0.97); }
+
+.grid-cell {
+  border-radius: 12px; cursor: pointer; transition: all 0.15s ease;
+  border: 2px solid transparent;
+}
+.grid-cell:hover { transform: scale(0.97); }
+.grid-cell:active { transform: scale(0.92); }
+
+.memory-cell {
+  border-radius: 12px; cursor: pointer; transition: all 0.2s ease;
+  border: 2px solid #e8eaed; background: #f8f9fa;
+}
+.memory-cell:hover { border-color: #c7d2fe; }
+.memory-cell.flash { background: #6366f1; border-color: #6366f1; box-shadow: 0 0 30px rgba(99,102,241,0.3); }
+.memory-cell.wrong { background: #ef4444; border-color: #ef4444; }
+
+.color-btn {
+  padding: 12px 24px; border-radius: 12px; font-weight: 600; font-size: 15px;
+  border: 2px solid #e8eaed; background: white; cursor: pointer;
+  transition: all 0.15s ease; display: flex; align-items: center; gap: 8px;
+}
+.color-btn:hover { border-color: #c7d2fe; transform: translateY(-1px); }
+.color-btn:active { transform: scale(0.97); }
+
+/* Mobile sidebar overlay */
+.sidebar-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 45;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.sidebar-overlay.open { opacity: 1; pointer-events: auto; }
+
+/* Mobile sidebar drawer */
+.sidebar-drawer {
+  position: fixed; top: 0; left: 0; bottom: 0; width: 280px;
+  background: white; z-index: 50; transform: translateX(-100%);
+  transition: transform 0.3s ease; overflow-y: auto;
+  box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+}
+.sidebar-drawer.open { transform: translateX(0); }
+
+@media (min-width: 769px) {
+  .sidebar-drawer { position: relative; transform: none; box-shadow: none; }
+  .sidebar-overlay { display: none; }
+  .mobile-only { display: none !important; }
+}
+@media (max-width: 768px) {
+  .desktop-only { display: none !important; }
+}
+</style>
+</head>
+<body class="h-screen flex flex-col bg-surface-100">
+
+<!-- Header -->
+<header class="shrink-0 h-14 bg-white border-b border-surface-200 flex items-center justify-between px-4 sm:px-6 z-50 relative">
+  <div class="flex items-center gap-2.5">
+    <button onclick="toggleSidebar()" class="mobile-only p-2 -ml-2 rounded-lg hover:bg-surface-100 transition-colors">
+      <svg class="w-5 h-5 text-surface-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="w-7 h-7 rounded-lg bg-brand-600 flex items-center justify-center">
+      <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+    </div>
+    <div class="flex items-baseline gap-1.5">
+      <span class="text-sm font-bold text-brand-700 tracking-tight">Sylveris</span>
+      <span class="text-sm font-semibold text-surface-700">NeuroLab</span>
+    </div>
+  </div>
+
+  <div class="relative">
+    <button id="lang-btn" onclick="toggleLang()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-surface-100 transition-colors text-sm text-surface-600">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+      <span id="current-lang-label">English</span>
+      <svg class="w-3.5 h-3.5 text-surface-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    </button>
+    <div id="lang-dropdown" class="lang-dropdown">
+      <div class="lang-item" onclick="setLang('zh')" data-lang="zh">🇨🇳 中文</div>
+      <div class="lang-item active" onclick="setLang('en')" data-lang="en">🇺🇸 English</div>
+      <div class="lang-item" onclick="setLang('ja')" data-lang="ja">🇯🇵 日本語</div>
+      <div class="lang-item" onclick="setLang('ko')" data-lang="ko">🇰🇷 한국어</div>
+      <div class="lang-item" onclick="setLang('es')" data-lang="es">🇪🇸 Español</div>
+      <div class="lang-item" onclick="setLang('de')" data-lang="de">🇩🇪 Deutsch</div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Sidebar Overlay -->
+<div id="sidebar-overlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<!-- Main Content Area -->
+<div class="flex-1 flex overflow-hidden relative">
+
+  <!-- Left Sidebar - Mode Selector -->
+  <aside id="sidebar-drawer" class="sidebar-drawer desktop-only bg-white border-r border-surface-200 flex flex-col shrink-0 z-40 overflow-y-auto no-scrollbar">
+    <div class="p-4">
+      <p class="text-[11px] font-semibold text-surface-400 uppercase tracking-wider mb-3 px-2" data-i18n="session_stats">Session Stats</p>
+
+      <div class="space-y-2">
+        <button onclick="switchMode('reaction')" id="mode-reaction" data-accent="#2d9cdb" class="mode-card active w-full flex items-center gap-3 p-3 rounded-xl bg-surface-50 hover:bg-white text-left">
+          <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-surface-800" data-i18n="mode_reaction">Reaction</div>
+            <div class="text-[11px] text-surface-400 truncate" data-i18n="mode_reaction_desc">Visual reaction time</div>
+          </div>
+        </button>
+
+        <button onclick="switchMode('memory')" id="mode-memory" data-accent="#6366f1" class="mode-card w-full flex items-center gap-3 p-3 rounded-xl bg-surface-50 hover:bg-white text-left">
+          <div class="w-10 h-10 rounded-lg bg-brand-100 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-surface-800" data-i18n="mode_memory">Memory</div>
+            <div class="text-[11px] text-surface-400 truncate" data-i18n="mode_memory_desc">Sequence memory</div>
+          </div>
+        </button>
+
+        <button onclick="switchMode('colorblind')" id="mode-colorblind" data-accent="#10b981" class="mode-card w-full flex items-center gap-3 p-3 rounded-xl bg-surface-50 hover:bg-white text-left">
+          <div class="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-surface-800" data-i18n="mode_colorblind">Color Vision</div>
+            <div class="text-[11px] text-surface-400 truncate" data-i18n="mode_colorblind_desc">Color difference test</div>
+          </div>
+        </button>
+
+        <button onclick="switchMode('number')" id="mode-number" data-accent="#f59e0b" class="mode-card w-full flex items-center gap-3 p-3 rounded-xl bg-surface-50 hover:bg-white text-left">
+          <div class="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-surface-800" data-i18n="mode_number">Number Memory</div>
+            <div class="text-[11px] text-surface-400 truncate" data-i18n="mode_number_desc">Short-term digits</div>
+          </div>
+        </button>
+
+        <button onclick="switchMode('stroop')" id="mode-stroop" data-accent="#ef4444" class="mode-card w-full flex items-center gap-3 p-3 rounded-xl bg-surface-50 hover:bg-white text-left">
+          <div class="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-surface-800" data-i18n="mode_stroop">Stroop Effect</div>
+            <div class="text-[11px] text-surface-400 truncate" data-i18n="mode_stroop_desc">Cognitive interference</div>
+          </div>
+        </button>
+
+        <button onclick="switchMode('audio')" id="mode-audio" data-accent="#8b5cf6" class="mode-card w-full flex items-center gap-3 p-3 rounded-xl bg-surface-50 hover:bg-white text-left">
+          <div class="w-10 h-10 rounded-lg bg-violet-100 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-surface-800" data-i18n="mode_audio">Sound Direction</div>
+            <div class="text-[11px] text-surface-400 truncate" data-i18n="mode_audio_desc">Spatial audio test</div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-auto p-4 border-t border-surface-200">
+      <div class="bg-surface-50 rounded-xl p-3">
+        <p class="text-[11px] text-surface-400 mb-2" data-i18n="session_stats">Session Stats</p>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="text-center">
+            <div id="sidebar-reaction" class="text-lg font-mono font-bold text-surface-700">--</div>
+            <div class="text-[10px] text-surface-400" data-i18n="stat_reaction">React</div>
+          </div>
+          <div class="text-center">
+            <div id="sidebar-memory" class="text-lg font-mono font-bold text-surface-700">--</div>
+            <div class="text-[10px] text-surface-400" data-i18n="stat_memory">Memory</div>
+          </div>
+          <div class="text-center">
+            <div id="sidebar-colorblind" class="text-lg font-mono font-bold text-surface-700">--</div>
+            <div class="text-[10px] text-surface-400" data-i18n="stat_color">Color</div>
+          </div>
+          <div class="text-center">
+            <div id="sidebar-number" class="text-lg font-mono font-bold text-surface-700">--</div>
+            <div class="text-[10px] text-surface-400" data-i18n="stat_number">Number</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Test Area -->
+  <main class="flex-1 relative bg-surface-100 overflow-hidden">
+    <div id="test-canvas" class="absolute inset-0"></div>
+
+    <!-- Floating Test Info -->
+    <div class="absolute top-4 left-4 right-4 sm:left-6 z-10 pointer-events-none select-none flex justify-between items-start">
+      <div>
+        <h2 id="current-mode-title" class="text-base sm:text-lg font-bold text-surface-800 mb-0.5">Reaction Time Test</h2>
+        <p id="current-mode-desc" class="text-xs sm:text-sm text-surface-500">Click when the screen turns green</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Mobile Bottom Nav -->
+<div class="mobile-only fixed bottom-0 left-0 right-0 bg-white border-t border-surface-200 z-50 px-2 py-2 overflow-x-auto no-scrollbar">
+  <div class="flex gap-1 min-w-max justify-center">
+    <button onclick="switchMode('reaction')" class="mobile-mode-btn flex flex-col items-center gap-1 p-2 rounded-lg min-w-[60px]" data-mode="reaction">
+      <div class="w-7 h-7 rounded-lg bg-blue-100 flex items-center justify-center"><svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+      <span class="text-[10px] text-surface-600">React</span>
+    </button>
+    <button onclick="switchMode('memory')" class="mobile-mode-btn flex flex-col items-center gap-1 p-2 rounded-lg min-w-[60px]" data-mode="memory">
+      <div class="w-7 h-7 rounded-lg bg-brand-100 flex items-center justify-center"><svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></div>
+      <span class="text-[10px] text-surface-600">Mem</span>
+    </button>
+    <button onclick="switchMode('colorblind')" class="mobile-mode-btn flex flex-col items-center gap-1 p-2 rounded-lg min-w-[60px]" data-mode="colorblind">
+      <div class="w-7 h-7 rounded-lg bg-emerald-100 flex items-center justify-center"><svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg></div>
+      <span class="text-[10px] text-surface-600">Color</span>
+    </button>
+    <button onclick="switchMode('number')" class="mobile-mode-btn flex flex-col items-center gap-1 p-2 rounded-lg min-w-[60px]" data-mode="number">
+      <div class="w-7 h-7 rounded-lg bg-amber-100 flex items-center justify-center"><svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></div>
+      <span class="text-[10px] text-surface-600">Num</span>
+    </button>
+    <button onclick="switchMode('stroop')" class="mobile-mode-btn flex flex-col items-center gap-1 p-2 rounded-lg min-w-[60px]" data-mode="stroop">
+      <div class="w-7 h-7 rounded-lg bg-red-100 flex items-center justify-center"><svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg></div>
+      <span class="text-[10px] text-surface-600">Stroop</span>
+    </button>
+    <button onclick="switchMode('audio')" class="mobile-mode-btn flex flex-col items-center gap-1 p-2 rounded-lg min-w-[60px]" data-mode="audio">
+      <div class="w-7 h-7 rounded-lg bg-violet-100 flex items-center justify-center"><svg class="w-4 h-4 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg></div>
+      <span class="text-[10px] text-surface-600">Audio</span>
+    </button>
+  </div>
+</div>
+
+<script>
+// ===================== I18N =====================
+var I18N = {
+  zh: {
+    mode_reaction: '反应速度', mode_reaction_desc: '视觉反应时间',
+    mode_memory: '记忆力', mode_memory_desc: '序列记忆挑战',
+    mode_colorblind: '色觉辨识', mode_colorblind_desc: '色差识别测试',
+    mode_number: '数字记忆', mode_number_desc: '短时数字记忆',
+    mode_stroop: 'Stroop效应', mode_stroop_desc: '认知干扰测试',
+    mode_audio: '听声辨位', mode_audio_desc: '声音方向判断',
+    session_stats: '本次会话',
+    stat_reaction: '反应', stat_memory: '记忆', stat_color: '色觉', stat_number: '数字',
+    reaction_title: '反应速度测试', reaction_desc: '当屏幕变绿时立即点击，测试你的视觉反应时间',
+    reaction_start: '点击开始', reaction_wait: '等待绿色...', reaction_wait_sub: '不要提前点击！',
+    reaction_click: '点击！', reaction_click_sub: '越快越好',
+    reaction_early: '太早了！', reaction_early_sub: '点击重新开始',
+    reaction_anticipate: '你似乎预判了，点击重试',
+    reaction_rating_extreme: '极快', reaction_rating_excellent: '优秀', reaction_rating_good: '良好',
+    reaction_rating_normal: '一般', reaction_rating_slow: '较慢',
+    reaction_continue: '点击继续下一轮',
+    memory_title: '记忆力挑战', memory_desc: '记住方块闪烁的顺序，然后按相同顺序点击',
+    memory_start: '开始游戏', memory_observing: '观察序列...', memory_your_turn: '轮到你了！',
+    memory_correct: '正确！下一关...', memory_game_over: '游戏结束！到达第 {level} 关',
+    memory_retry: '再试一次',
+    colorblind_title: '色觉辨识测试', colorblind_desc: '找出颜色与其他方块不同的那一个，难度递增',
+    colorblind_start: '开始挑战', colorblind_find: '找出不同的颜色！',
+    colorblind_correct: '正确！', colorblind_wrong: '错误！时间 -3秒',
+    colorblind_timeup: '时间到！最终得分: {score}',
+    colorblind_retry: '再试一次',
+    number_title: '数字记忆测试', number_desc: '记住显示的数字，然后在输入框中准确复现',
+    number_start: '开始测试', number_remember: '记住这个数字！',
+    number_input: '输入你记住的数字', number_correct: '正确！下一关...',
+    number_wrong: '错误！正确答案是 {answer}，到达第 {level} 关',
+    number_retry: '再试一次',
+    stroop_title: 'Stroop 效应测试', stroop_desc: '文字的颜色与含义不一致，快速判断文字的真实颜色',
+    stroop_start: '开始测试', stroop_hint: '判断文字的颜色，不是文字内容！',
+    stroop_correct: '正确！', stroop_wrong: '错误！时间 -2秒',
+    stroop_timeup: '时间到！最终得分: {score}',
+    stroop_retry: '再试一次',
+    audio_title: '听声辨位测试', audio_desc: '戴上耳机，判断声音来自左侧还是右侧',
+    audio_play: '播放', audio_left: '左侧', audio_right: '右侧',
+    audio_hint: '点击播放声音，判断方向', audio_listening: '听...',
+    audio_choose: '声音来自哪边？', audio_playing: '声音播放中...',
+    audio_choose_dir: '选择左侧或右侧', audio_correct: '正确！',
+    audio_first_play: '先点击播放按钮！',
+    audio_wrong: '错误！正确答案是 {dir}，得分: {score}',
+    headphone_tip: '建议佩戴耳机以获得最佳体验',
+    ms: 'ms', level: '关卡', score: '得分', time: '时间', best: '最佳', difficulty: '难度',
+    current: '当前', average: '平均', reset: '重置'
+  },
+  en: {
+    mode_reaction: 'Reaction', mode_reaction_desc: 'Visual reaction time',
+    mode_memory: 'Memory', mode_memory_desc: 'Sequence memory',
+    mode_colorblind: 'Color Vision', mode_colorblind_desc: 'Color difference test',
+    mode_number: 'Number Memory', mode_number_desc: 'Short-term digits',
+    mode_stroop: 'Stroop Effect', mode_stroop_desc: 'Cognitive interference',
+    mode_audio: 'Sound Direction', mode_audio_desc: 'Spatial audio test',
+    session_stats: 'Session Stats',
+    stat_reaction: 'React', stat_memory: 'Memory', stat_color: 'Color', stat_number: 'Number',
+    reaction_title: 'Reaction Time Test', reaction_desc: 'Click when the screen turns green',
+    reaction_start: 'Click to Start', reaction_wait: 'Wait for green...', reaction_wait_sub: 'Don\'t click early!',
+    reaction_click: 'Click!', reaction_click_sub: 'As fast as you can',
+    reaction_early: 'Too Early!', reaction_early_sub: 'Click to restart',
+    reaction_anticipate: 'You anticipated it. Try again',
+    reaction_rating_extreme: 'Extreme', reaction_rating_excellent: 'Excellent', reaction_rating_good: 'Good',
+    reaction_rating_normal: 'Average', reaction_rating_slow: 'Slow',
+    reaction_continue: 'Click for next round',
+    memory_title: 'Memory Challenge', memory_desc: 'Remember the sequence, then repeat it',
+    memory_start: 'Start Game', memory_observing: 'Watch the sequence...', memory_your_turn: 'Your turn!',
+    memory_correct: 'Correct! Next level...', memory_game_over: 'Game Over! Level {level}',
+    memory_retry: 'Try Again',
+    colorblind_title: 'Color Vision Test', colorblind_desc: 'Find the different colored square',
+    colorblind_start: 'Start Challenge', colorblind_find: 'Find the different color!',
+    colorblind_correct: 'Correct!', colorblind_wrong: 'Wrong! -3 seconds',
+    colorblind_timeup: 'Time\'s up! Score: {score}',
+    colorblind_retry: 'Try Again',
+    number_title: 'Number Memory Test', number_desc: 'Remember the number and type it back',
+    number_start: 'Start Test', number_remember: 'Remember this number!',
+    number_input: 'Type the number you saw', number_correct: 'Correct! Next level...',
+    number_wrong: 'Wrong! Answer was {answer}, Level {level}',
+    number_retry: 'Try Again',
+    stroop_title: 'Stroop Effect Test', stroop_desc: 'Judge the ink color, not the word meaning',
+    stroop_start: 'Start Test', stroop_hint: 'Judge the color of the text, not the word!',
+    stroop_correct: 'Correct!', stroop_wrong: 'Wrong! -2 seconds',
+    stroop_timeup: 'Time\'s up! Score: {score}',
+    stroop_retry: 'Try Again',
+    audio_title: 'Sound Direction Test', audio_desc: 'Wear headphones, judge left or right',
+    audio_play: 'Play', audio_left: 'Left', audio_right: 'Right',
+    audio_hint: 'Click play, then judge direction', audio_listening: 'Listening...',
+    audio_choose: 'Which side?', audio_playing: 'Playing...',
+    audio_choose_dir: 'Choose left or right', audio_correct: 'Correct!',
+    audio_first_play: 'Click play first!',
+    audio_wrong: 'Wrong! It was {dir}, Score: {score}',
+    headphone_tip: 'Wear headphones for best experience',
+    ms: 'ms', level: 'Level', score: 'Score', time: 'Time', best: 'Best', difficulty: 'Difficulty',
+    current: 'Current', average: 'Avg', reset: 'Reset'
+  },
+  ja: {
+    mode_reaction: '反応速度', mode_reaction_desc: '視覚反応時間',
+    mode_memory: '記憶力', mode_memory_desc: '順序記憶チャレンジ',
+    mode_colorblind: '色覚識別', mode_colorblind_desc: '色差テスト',
+    mode_number: '数字記憶', mode_number_desc: '短期数字記憶',
+    mode_stroop: 'ストループ効果', mode_stroop_desc: '認知干渉テスト',
+    mode_audio: '音の方向', mode_audio_desc: '音の方向判断',
+    session_stats: 'セッション記録',
+    stat_reaction: '反応', stat_memory: '記憶', stat_color: '色覚', stat_number: '数字',
+    reaction_title: '反応速度テスト', reaction_desc: '画面が緑になったらすぐクリック',
+    reaction_start: 'クリックして開始', reaction_wait: '緑を待て...', reaction_wait_sub: '早くクリックしないで！',
+    reaction_click: 'クリック！', reaction_click_sub: 'できるだけ早く',
+    reaction_early: '早すぎる！', reaction_early_sub: 'クリックして再開',
+    reaction_anticipate: '予測したようです。もう一度',
+    reaction_rating_extreme: '超高速', reaction_rating_excellent: '優秀', reaction_rating_good: '良好',
+    reaction_rating_normal: '普通', reaction_rating_slow: '遅い',
+    reaction_continue: 'クリックして次へ',
+    memory_title: '記憶力チャレンジ', memory_desc: 'ブロックの点滅順序を覚えて繰り返す',
+    memory_start: 'ゲーム開始', memory_observing: 'シーケンスを観察...', memory_your_turn: 'あなたの番！',
+    memory_correct: '正解！次のレベル...', memory_game_over: 'ゲームオーバー！レベル {level}',
+    memory_retry: 'もう一度',
+    colorblind_title: '色覚識別テスト', colorblind_desc: '色の違うブロックを見つける',
+    colorblind_start: 'チャレンジ開始', colorblind_find: '違う色を見つけよう！',
+    colorblind_correct: '正解！', colorblind_wrong: '不正解！時間 -3秒',
+    colorblind_timeup: '時間切れ！スコア: {score}',
+    colorblind_retry: 'もう一度',
+    number_title: '数字記憶テスト', number_desc: '表示された数字を正確に再現する',
+    number_start: 'テスト開始', number_remember: 'この数字を覚えよう！',
+    number_input: '覚えた数字を入力', number_correct: '正解！次のレベル...',
+    number_wrong: '不正解！答えは {answer}、レベル {level}',
+    number_retry: 'もう一度',
+    stroop_title: 'ストループ効果テスト', stroop_desc: '文字の色を判断し、意味ではなく',
+    stroop_start: 'テスト開始', stroop_hint: '文字の色を判断し、意味ではなく！',
+    stroop_correct: '正解！', stroop_wrong: '不正解！時間 -2秒',
+    stroop_timeup: '時間切れ！スコア: {score}',
+    stroop_retry: 'もう一度',
+    audio_title: '音の方向テスト', audio_desc: 'ヘッドフォンを装着し、左右を判断',
+    audio_play: '再生', audio_left: '左', audio_right: '右',
+    audio_hint: '再生をクリックして方向を判断', audio_listening: '聴いています...',
+    audio_choose: 'どちらの方向？', audio_playing: '再生中...',
+    audio_choose_dir: '左または右を選択', audio_correct: '正解！',
+    audio_first_play: 'まず再生をクリック！',
+    audio_wrong: '不正解！正解は {dir}、スコア: {score}',
+    headphone_tip: '最高の体験のためにヘッドフォンを装着してください',
+    ms: 'ms', level: 'レベル', score: 'スコア', time: '時間', best: '最高', difficulty: '難易度',
+    current: '現在', average: '平均', reset: 'リセット'
+  },
+  ko: {
+    mode_reaction: '반응 속도', mode_reaction_desc: '시각 반응 시간',
+    mode_memory: '기억력', mode_memory_desc: '순서 기억 챌린지',
+    mode_colorblind: '색각 식별', mode_colorblind_desc: '색상 차이 테스트',
+    mode_number: '숫자 기억', mode_number_desc: '단기 숫자 기억',
+    mode_stroop: '스트루프 효과', mode_stroop_desc: '인지 간섭 테스트',
+    mode_audio: '소리 방향', mode_audio_desc: '소리 방향 판단',
+    session_stats: '세션 기록',
+    stat_reaction: '반응', stat_memory: '기억', stat_color: '색각', stat_number: '숫자',
+    reaction_title: '반응 속도 테스트', reaction_desc: '화면이 초록색으로 변하면 즉시 클릭',
+    reaction_start: '클릭하여 시작', reaction_wait: '초록색을 기다리세요...', reaction_wait_sub: '미리 클릭하지 마세요!',
+    reaction_click: '클릭!', reaction_click_sub: '가능한 빨리',
+    reaction_early: '너무 빨라요!', reaction_early_sub: '클릭하여 다시 시작',
+    reaction_anticipate: '예측한 것 같습니다. 다시 시도',
+    reaction_rating_extreme: '초고속', reaction_rating_excellent: '우수', reaction_rating_good: '양호',
+    reaction_rating_normal: '보통', reaction_rating_slow: '느림',
+    reaction_continue: '클릭하여 다음 라운드',
+    memory_title: '기억력 챌린지', memory_desc: '블록 깜빡임 순서를 기억하고 반복',
+    memory_start: '게임 시작', memory_observing: '순서를 관찰...', memory_your_turn: '당신 차례!',
+    memory_correct: '정답! 다음 레벨...', memory_game_over: '게임 오버! 레벨 {level}',
+    memory_retry: '다시 시도',
+    colorblind_title: '색각 식별 테스트', colorblind_desc: '색이 다른 블록 찾기',
+    colorblind_start: '챌린지 시작', colorblind_find: '다른 색을 찾으세요!',
+    colorblind_correct: '정답!', colorblind_wrong: '오답! 시간 -3초',
+    colorblind_timeup: '시간 초과! 점수: {score}',
+    colorblind_retry: '다시 시도',
+    number_title: '숫자 기억 테스트', number_desc: '표시된 숫자를 정확히 재현',
+    number_start: '테스트 시작', number_remember: '이 숫자를 기억하세요!',
+    number_input: '기억한 숫자 입력', number_correct: '정답! 다음 레벨...',
+    number_wrong: '오답! 정답은 {answer}, 레벨 {level}',
+    number_retry: '다시 시도',
+    stroop_title: '스트루프 효과 테스트', stroop_desc: '글자 색을 판단, 의미가 아닌',
+    stroop_start: '테스트 시작', stroop_hint: '글자 색을 판단, 의미가 아닌!',
+    stroop_correct: '정답!', stroop_wrong: '오답! 시간 -2초',
+    stroop_timeup: '시간 초과! 점수: {score}',
+    stroop_retry: '다시 시도',
+    audio_title: '소리 방향 테스트', audio_desc: '헤드폰 착용, 좌우 판단',
+    audio_play: '재생', audio_left: '왼쪽', audio_right: '오른쪽',
+    audio_hint: '재생 클릭 후 방향 판단', audio_listening: '듣는 중...',
+    audio_choose: '어느 방향?', audio_playing: '재생 중...',
+    audio_choose_dir: '왼쪽 또는 오른쪽 선택', audio_correct: '정답!',
+    audio_first_play: '먼저 재생을 클릭하세요!',
+    audio_wrong: '오답! 정답은 {dir}, 점수: {score}',
+    headphone_tip: '최상의 경험을 위해 헤드폰을 착용하세요',
+    ms: 'ms', level: '레벨', score: '점수', time: '시간', best: '최고', difficulty: '난이도',
+    current: '현재', average: '평균', reset: '초기화'
+  },
+  es: {
+    mode_reaction: 'Reacción', mode_reaction_desc: 'Tiempo de reacción visual',
+    mode_memory: 'Memoria', mode_memory_desc: 'Desafío de secuencias',
+    mode_colorblind: 'Color', mode_colorblind_desc: 'Test de diferencia de color',
+    mode_number: 'Números', mode_number_desc: 'Memoria de dígitos',
+    mode_stroop: 'Efecto Stroop', mode_stroop_desc: 'Interferencia cognitiva',
+    mode_audio: 'Dirección', mode_audio_desc: 'Test de audio espacial',
+    session_stats: 'Estadísticas',
+    stat_reaction: 'React', stat_memory: 'Mem', stat_color: 'Color', stat_number: 'Num',
+    reaction_title: 'Test de Reacción', reaction_desc: 'Haz clic cuando la pantalla se ponga verde',
+    reaction_start: 'Clic para empezar', reaction_wait: 'Espera el verde...', reaction_wait_sub: '¡No hagas clic antes!',
+    reaction_click: '¡Clic!', reaction_click_sub: 'Lo más rápido posible',
+    reaction_early: '¡Demasiado pronto!', reaction_early_sub: 'Clic para reiniciar',
+    reaction_anticipate: 'Parece que anticipaste. Inténtalo de nuevo',
+    reaction_rating_extreme: 'Extremo', reaction_rating_excellent: 'Excelente', reaction_rating_good: 'Bueno',
+    reaction_rating_normal: 'Normal', reaction_rating_slow: 'Lento',
+    reaction_continue: 'Clic para siguiente ronda',
+    memory_title: 'Desafío de Memoria', memory_desc: 'Recuerda la secuencia y repítela',
+    memory_start: 'Empezar', memory_observing: 'Observa la secuencia...', memory_your_turn: '¡Tu turno!',
+    memory_correct: '¡Correcto! Siguiente nivel...', memory_game_over: '¡Fin! Nivel {level}',
+    memory_retry: 'Reintentar',
+    colorblind_title: 'Test de Color', colorblind_desc: 'Encuentra el cuadrado diferente',
+    colorblind_start: 'Empezar', colorblind_find: '¡Encuentra el color diferente!',
+    colorblind_correct: '¡Correcto!', colorblind_wrong: '¡Error! -3 segundos',
+    colorblind_timeup: '¡Tiempo! Puntuación: {score}',
+    colorblind_retry: 'Reintentar',
+    number_title: 'Memoria de Números', number_desc: 'Recuerda el número y escríbelo',
+    number_start: 'Empezar', number_remember: '¡Recuerda este número!',
+    number_input: 'Escribe el número que viste', number_correct: '¡Correcto! Siguiente nivel...',
+    number_wrong: '¡Error! Era {answer}, Nivel {level}',
+    number_retry: 'Reintentar',
+    stroop_title: 'Efecto Stroop', stroop_desc: 'Juzga el color de la tinta, no la palabra',
+    stroop_start: 'Empezar', stroop_hint: '¡Juzga el color del texto, no la palabra!',
+    stroop_correct: '¡Correcto!', stroop_wrong: '¡Error! -2 segundos',
+    stroop_timeup: '¡Tiempo! Puntuación: {score}',
+    stroop_retry: 'Reintentar',
+    audio_title: 'Dirección del Sonido', audio_desc: 'Usa auriculares, izquierda o derecha',
+    audio_play: 'Reproducir', audio_left: 'Izquierda', audio_right: 'Derecha',
+    audio_hint: 'Clic reproducir, luego juzga', audio_listening: 'Escuchando...',
+    audio_choose: '¿Qué lado?', audio_playing: 'Reproduciendo...',
+    audio_choose_dir: 'Elige izquierda o derecha', audio_correct: '¡Correcto!',
+    audio_first_play: '¡Primero clic en reproducir!',
+    audio_wrong: '¡Error! Era {dir}, Puntuación: {score}',
+    headphone_tip: 'Usa auriculares para mejor experiencia',
+    ms: 'ms', level: 'Nivel', score: 'Puntos', time: 'Tiempo', best: 'Mejor', difficulty: 'Dificultad',
+    current: 'Actual', average: 'Media', reset: 'Reiniciar'
+  },
+  de: {
+    mode_reaction: 'Reaktion', mode_reaction_desc: 'Visuelle Reaktionszeit',
+    mode_memory: 'Gedächtnis', mode_memory_desc: 'Sequenz-Merken',
+    mode_colorblind: 'Farbe', mode_colorblind_desc: 'Farbunterschied-Test',
+    mode_number: 'Zahlen', mode_number_desc: 'Kurzzeit-Zahlen',
+    mode_stroop: 'Stroop-Effekt', mode_stroop_desc: 'Kognitive Interferenz',
+    mode_audio: 'Richtung', mode_audio_desc: 'Räumliches Hören',
+    session_stats: 'Sitzung',
+    stat_reaction: 'Reakt', stat_memory: 'Gedäch', stat_color: 'Farbe', stat_number: 'Zahl',
+    reaction_title: 'Reaktionszeit-Test', reaction_desc: 'Klicke, wenn der Bildschirm grün wird',
+    reaction_start: 'Klicken zum Starten', reaction_wait: 'Warte auf Grün...', reaction_wait_sub: 'Nicht vorher klicken!',
+    reaction_click: 'Klicken!', reaction_click_sub: 'So schnell wie möglich',
+    reaction_early: 'Zu früh!', reaction_early_sub: 'Klicken zum Neustart',
+    reaction_anticipate: 'Du hast vorweggenommen. Versuche es erneut',
+    reaction_rating_extreme: 'Extrem', reaction_rating_excellent: 'Exzellent', reaction_rating_good: 'Gut',
+    reaction_rating_normal: 'Durchschnitt', reaction_rating_slow: 'Langsam',
+    reaction_continue: 'Klicken für nächste Runde',
+    memory_title: 'Gedächtnis-Challenge', memory_desc: 'Merke die Reihenfolge und wiederhole',
+    memory_start: 'Spiel starten', memory_observing: 'Beobachte die Sequenz...', memory_your_turn: 'Du bist dran!',
+    memory_correct: 'Richtig! Nächstes Level...', memory_game_over: 'Spiel vorbei! Level {level}',
+    memory_retry: 'Nochmal',
+    colorblind_title: 'Farbsehen-Test', colorblind_desc: 'Finde das andersfarbige Quadrat',
+    colorblind_start: 'Challenge starten', colorblind_find: 'Finde die andere Farbe!',
+    colorblind_correct: 'Richtig!', colorblind_wrong: 'Falsch! -3 Sekunden',
+    colorblind_timeup: 'Zeit abgelaufen! Punkte: {score}',
+    colorblind_retry: 'Nochmal',
+    number_title: 'Zahlengedächtnis', number_desc: 'Merke die Zahl und gib sie ein',
+    number_start: 'Test starten', number_remember: 'Merke diese Zahl!',
+    number_input: 'Gib die Zahl ein', number_correct: 'Richtig! Nächstes Level...',
+    number_wrong: 'Falsch! Antwort war {answer}, Level {level}',
+    number_retry: 'Nochmal',
+    stroop_title: 'Stroop-Effekt-Test', stroop_desc: 'Beurteile die Tintenfarbe, nicht das Wort',
+    stroop_start: 'Test starten', stroop_hint: 'Beurteile die Textfarbe, nicht das Wort!',
+    stroop_correct: 'Richtig!', stroop_wrong: 'Falsch! -2 Sekunden',
+    stroop_timeup: 'Zeit abgelaufen! Punkte: {score}',
+    stroop_retry: 'Nochmal',
+    audio_title: 'Schallrichtung', audio_desc: 'Kopfhörer aufsetzen, links oder rechts',
+    audio_play: 'Abspielen', audio_left: 'Links', audio_right: 'Rechts',
+    audio_hint: 'Klick abspielen, dann beurteilen', audio_listening: 'Hören...',
+    audio_choose: 'Welche Seite?', audio_playing: 'Wiedergabe...',
+    audio_choose_dir: 'Wähle links oder rechts', audio_correct: 'Richtig!',
+    audio_first_play: 'Zuerst auf Abspielen klicken!',
+    audio_wrong: 'Falsch! Es war {dir}, Punkte: {score}',
+    headphone_tip: 'Trage Kopfhörer für beste Erfahrung',
+    ms: 'ms', level: 'Level', score: 'Punkte', time: 'Zeit', best: 'Beste', difficulty: 'Schwierigkeit',
+    current: 'Aktuell', average: 'Ø', reset: 'Zurücksetzen'
+  }
+};
+
+var currentLang = 'en';
+
+function t(key, vars) {
+  var str = I18N[currentLang][key] || I18N['en'][key] || key;
+  if (vars) {
+    for (var k in vars) str = str.replace('{' + k + '}', vars[k]);
+  }
+  return str;
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-item').forEach(function(el) {
+    el.classList.toggle('active', el.dataset.lang === lang);
+  });
+  var labels = { zh: '中文', en: 'English', ja: '日本語', ko: '한국어', es: 'Español', de: 'Deutsch' };
+  $('current-lang-label').textContent = labels[lang];
+  toggleLang();
+  updateAllText();
+  renderGame(state.mode);
+}
+
+function updateAllText() {
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    el.textContent = t(el.dataset.i18n);
+  });
+  $('current-mode-title').textContent = t(state.mode + '_title');
+  $('current-mode-desc').textContent = t(state.mode + '_desc');
+}
+
+function toggleLang() {
+  $('lang-dropdown').classList.toggle('open');
+}
+
+function toggleSidebar() {
+  $('sidebar-drawer').classList.toggle('open');
+  $('sidebar-overlay').classList.toggle('open');
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('#lang-btn') && !e.target.closest('#lang-dropdown')) {
+    $('lang-dropdown').classList.remove('open');
+  }
+});
+
+// ===================== STATE =====================
+var state = {
+  mode: 'reaction',
+  reaction: { times: [], best: null, running: false, startTime: 0, timer: null, phase: 'idle', attemptCount: 0 },
+  memory: { sequence: [], playerIndex: 0, level: 1, best: 0, playing: false, inputLocked: true },
+  colorblind: { score: 0, timeLeft: 60, running: false, timer: null, gridSize: 2, difficulty: 0, best: 0 },
+  number: { level: 1, best: 0, sequence: '', playing: false, phase: 'idle' },
+  stroop: { score: 0, timeLeft: 45, running: false, timer: null, best: 0 },
+  audio: { score: 0, best: 0, playing: false, phase: 'idle', currentDir: null, audioCtx: null, difficulty: 0 },
+};
+
+var MODES = {
+  reaction: { titleKey: 'reaction_title', descKey: 'reaction_desc', color: '#2d9cdb' },
+  memory: { titleKey: 'memory_title', descKey: 'memory_desc', color: '#6366f1' },
+  colorblind: { titleKey: 'colorblind_title', descKey: 'colorblind_desc', color: '#10b981' },
+  number: { titleKey: 'number_title', descKey: 'number_desc', color: '#f59e0b' },
+  stroop: { titleKey: 'stroop_title', descKey: 'stroop_desc', color: '#ef4444' },
+  audio: { titleKey: 'audio_title', descKey: 'audio_desc', color: '#8b5cf6' }
+};
+
+function $(id) { return document.getElementById(id); }
+function random(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function sleep(ms) { return new Promise(function(r) { setTimeout(r, ms); }); }
+
+function switchMode(mode) {
+  cleanupCurrentMode();
+  state.mode = mode;
+  var info = MODES[mode];
+  $('current-mode-title').textContent = t(info.titleKey);
+  $('current-mode-desc').textContent = t(info.descKey);
+
+  document.querySelectorAll('.mode-card').forEach(function(c) {
+    c.classList.remove('active');
+    c.style.setProperty('--accent-color', 'transparent');
+  });
+  var activeCard = $('mode-' + mode);
+  if (activeCard) {
+    activeCard.classList.add('active');
+    activeCard.style.setProperty('--accent-color', activeCard.dataset.accent);
+  }
+
+  document.querySelectorAll('.mobile-mode-btn').forEach(function(c) {
+    c.classList.remove('bg-surface-100');
+  });
+  var mobileBtn = document.querySelector('.mobile-mode-btn[data-mode="' + mode + '"]');
+  if (mobileBtn) mobileBtn.classList.add('bg-surface-100');
+
+  // Close mobile sidebar when switching
+  $('sidebar-drawer').classList.remove('open');
+  $('sidebar-overlay').classList.remove('open');
+
+  renderGame(mode);
+}
+
+function cleanupCurrentMode() {
+  if (state.reaction.timer) { clearTimeout(state.reaction.timer); state.reaction.timer = null; }
+  if (state.colorblind.timer) { clearInterval(state.colorblind.timer); state.colorblind.timer = null; }
+  if (state.stroop.timer) { clearInterval(state.stroop.timer); state.stroop.timer = null; }
+  if (state.number.timer) { clearTimeout(state.number.timer); state.number.timer = null; }
+  if (state.audio.timer) { clearTimeout(state.audio.timer); state.audio.timer = null; }
+  state.reaction.running = false; state.reaction.phase = 'idle';
+  state.memory.playing = false; state.memory.inputLocked = true;
+  state.colorblind.running = false;
+  state.stroop.running = false;
+  state.number.playing = false; state.number.phase = 'idle';
+  state.audio.playing = false; state.audio.phase = 'idle';
+}
+
+function renderGame(mode) {
+  var canvas = $('test-canvas');
+  canvas.innerHTML = '';
+  switch(mode) {
+    case 'reaction': renderReaction(); break;
+    case 'memory': renderMemory(); break;
+    case 'colorblind': renderColorblind(); break;
+    case 'number': renderNumber(); break;
+    case 'stroop': renderStroop(); break;
+    case 'audio': renderAudio(); break;
+  }
+}
+
+function updateSidebarStats() {
+  var r = state.reaction.best;
+  var m = state.memory.best;
+  var c = state.colorblind.best || 0;
+  var n = state.number.best;
+  var elR = $('sidebar-reaction');
+  var elM = $('sidebar-memory');
+  var elC = $('sidebar-colorblind');
+  var elN = $('sidebar-number');
+  if (elR) elR.textContent = r !== null ? r + 'ms' : '--';
+  if (elM) elM.textContent = m || '--';
+  if (elC) elC.textContent = c || '--';
+  if (elN) elN.textContent = n || '--';
+}
+
+// ===================== REACTION GAME =====================
+function renderReaction() {
+  var canvas = $('test-canvas');
+  canvas.innerHTML =
+    '<div id="r-area" class="reaction-test state-idle">' +
+      '<div id="r-main-text" class="text-5xl md:text-7xl font-bold text-white text-center leading-tight select-none px-4">' + t('reaction_start') + '</div>' +
+      '<div id="r-sub-text" class="text-lg md:text-2xl text-white/80 text-center mt-4 select-none px-4">' + t('reaction_desc') + '</div>' +
+    '</div>' +
+    '<div class="absolute top-4 right-4 sm:top-5 sm:right-6 z-10 flex items-center gap-4 sm:gap-6 pointer-events-none select-none flex-wrap justify-end">' +
+      '<div class="text-center"><div class="text-[10px] text-white/60 uppercase tracking-wider">' + t('current') + '</div><div id="r-current" class="text-lg sm:text-xl font-mono font-bold text-white">--</div></div>' +
+      '<div class="text-center"><div class="text-[10px] text-white/60 uppercase tracking-wider">' + t('average') + '</div><div id="r-avg" class="text-lg sm:text-xl font-mono font-bold text-white">--</div></div>' +
+      '<div class="text-center"><div class="text-[10px] text-white/60 uppercase tracking-wider">' + t('best') + '</div><div id="r-best" class="text-lg sm:text-xl font-mono font-bold text-yellow-200">--</div></div>' +
+      '<button onclick="resetReaction()" style="pointer-events:auto;" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-medium transition-colors backdrop-blur-sm border border-white/20">' + t('reset') + '</button>' +
+    '</div>' +
+    '<div class="absolute bottom-4 sm:bottom-6 left-0 right-0 flex justify-center gap-2 z-10 px-4 sm:px-6 flex-wrap" id="r-history"></div>';
+
+  updateReactionStats();
+  var area = $('r-area');
+  area.addEventListener('mousedown', handleReactionClick);
+  area.addEventListener('touchstart', function(e) { e.preventDefault(); handleReactionClick(); }, {passive: false});
+  area.addEventListener('keydown', function(e) { if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); handleReactionClick(); } });
+  area.setAttribute('tabindex', '0');
+}
+
+function updateReactionStats() {
+  var r = state.reaction;
+  var currentEl = $('r-current');
+  var avgEl = $('r-avg');
+  var bestEl = $('r-best');
+  if (currentEl) currentEl.textContent = r.times.length ? r.times[r.times.length-1] + t('ms') : '--';
+  var avg = r.times.length ? Math.round(r.times.reduce(function(a,b){return a+b;},0)/r.times.length) : '--';
+  if (avgEl) avgEl.textContent = avg !== '--' ? avg + t('ms') : '--';
+  if (bestEl) bestEl.textContent = r.best !== null ? r.best + t('ms') : '--';
+}
+
+function handleReactionClick() {
+  var r = state.reaction;
+  var area = $('r-area');
+  var mainText = $('r-main-text');
+  var subText = $('r-sub-text');
+
+  if (r.phase === 'idle') {
+    r.phase = 'waiting';
+    area.className = 'reaction-test state-waiting';
+    mainText.textContent = t('reaction_wait');
+    subText.textContent = t('reaction_wait_sub');
+
+    var delay = random(2000, 5000);
+    r.timer = setTimeout(function() {
+      if (r.phase === 'waiting') {
+        r.phase = 'ready';
+        area.className = 'reaction-test state-ready';
+        mainText.textContent = t('reaction_click');
+        subText.textContent = t('reaction_click_sub');
+        r.startTime = performance.now();
+      }
+    }, delay);
+
+  } else if (r.phase === 'waiting') {
+    clearTimeout(r.timer);
+    r.phase = 'idle';
+    area.className = 'reaction-test state-early';
+    mainText.textContent = t('reaction_early');
+    subText.textContent = t('reaction_early_sub');
+    setTimeout(function() {
+      if (r.phase === 'idle') {
+        area.className = 'reaction-test state-idle';
+        mainText.textContent = t('reaction_start');
+        subText.textContent = t('reaction_desc');
+      }
+    }, 800);
+
+  } else if (r.phase === 'ready') {
+    var endTime = performance.now();
+    var time = Math.round(endTime - r.startTime);
+
+    if (time < 80) {
+      r.phase = 'idle';
+      area.className = 'reaction-test state-early';
+      mainText.textContent = t('reaction_early');
+      subText.textContent = t('reaction_anticipate');
+      setTimeout(function() {
+        if (r.phase === 'idle') {
+          area.className = 'reaction-test state-idle';
+          mainText.textContent = t('reaction_start');
+          subText.textContent = t('reaction_desc');
+        }
+      }, 800);
+      return;
+    }
+
+    r.times.push(time);
+    r.attemptCount++;
+    if (r.best === null || time < r.best) r.best = time;
+    r.phase = 'idle';
+
+    area.className = 'reaction-test state-result';
+    mainText.innerHTML = time + '<span class="text-2xl sm:text-3xl md:text-4xl ml-2 font-medium">' + t('ms') + '</span>';
+
+    var rating = '';
+    if (time < 200) rating = t('reaction_rating_extreme');
+    else if (time < 250) rating = t('reaction_rating_excellent');
+    else if (time < 300) rating = t('reaction_rating_good');
+    else if (time < 400) rating = t('reaction_rating_normal');
+    else rating = t('reaction_rating_slow');
+
+    subText.textContent = rating + ' · ' + t('reaction_continue');
+
+    var dot = document.createElement('div');
+    dot.style.cssText = 'width:12px;height:12px;border-radius:50%;flex-shrink:0;' + (time < 250 ? 'background:#34d399;' : time < 350 ? 'background:white;' : time < 500 ? 'background:#facc15;' : 'background:#ef4444;');
+    dot.title = time + 'ms';
+    var hist = $('r-history');
+    if (hist) hist.appendChild(dot);
+
+    updateReactionStats();
+    updateSidebarStats();
+  }
+}
+
+function resetReaction() {
+  state.reaction = { times: [], best: null, running: false, startTime: 0, timer: null, phase: 'idle', attemptCount: 0 };
+  updateReactionStats();
+  var area = $('r-area');
+  var mainText = $('r-main-text');
+  var subText = $('r-sub-text');
+  if (area) area.className = 'reaction-test state-idle';
+  if (mainText) mainText.innerHTML = t('reaction_start');
+  if (subText) subText.textContent = t('reaction_desc');
+  var hist = $('r-history');
+  if (hist) hist.innerHTML = '';
+}
+
+// ===================== MEMORY GAME - COMPACT FOR MOBILE =====================
+function renderMemory() {
+  var canvas = $('test-canvas');
+  canvas.innerHTML = '<div class="absolute inset-0 flex flex-col items-center justify-center p-4 sm:p-6 bg-surface-100 overflow-y-auto">' +
+    '<div class="flex items-center gap-8 sm:gap-12 mb-6 sm:mb-8">' +
+      '<div class="text-center"><div class="text-[10px] text-surface-400 uppercase tracking-wider mb-1">' + t('level') + '</div><div id="m-level" class="text-3xl sm:text-4xl font-mono font-bold text-brand-600">1</div></div>' +
+      '<div class="text-center"><div class="text-[10px] text-surface-400 uppercase tracking-wider mb-1">' + t('best') + '</div><div id="m-best" class="text-3xl sm:text-4xl font-mono font-bold text-surface-700">' + state.memory.best + '</div></div>' +
+    '</div>' +
+    '<div id="m-grid" class="grid grid-cols-3 gap-2 sm:gap-4 mb-6 sm:mb-8"></div>' +
+    '<div id="m-status" class="text-center mb-4 sm:mb-6 h-6 sm:h-8 text-sm sm:text-lg font-medium text-surface-500">' + t('memory_start') + '</div>' +
+    '<button id="m-start-btn" onclick="startMemory()" class="test-btn bg-brand-600 text-white hover:bg-brand-700">' + t('memory_start') + '</button>' +
+  '</div>';
+  initMemoryGrid();
+}
+
+function initMemoryGrid() {
+  var grid = $('m-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  for (var i = 0; i < 9; i++) {
+    var cell = document.createElement('button');
+    cell.id = 'm-cell-' + i;
+    cell.className = 'memory-cell w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 lg:w-28 lg:h-28';
+    cell.onclick = (function(idx){ return function(){ handleMemoryClick(idx); }; })(i);
+    grid.appendChild(cell);
+  }
+}
+
+async function startMemory() {
+  var m = state.memory;
+  m.sequence = [];
+  m.level = 1;
+  m.playing = true;
+  m.inputLocked = true;
+  $('m-start-btn').classList.add('hidden');
+  $('m-status').innerHTML = '<span class="text-brand-600">' + t('memory_observing') + '</span>';
+  await sleep(600);
+  nextMemoryLevel();
+}
+
+async function nextMemoryLevel() {
+  var m = state.memory;
+  m.sequence.push(random(0, 8));
+  m.playerIndex = 0;
+  m.inputLocked = true;
+  var levelEl = $('m-level');
+  if (levelEl) levelEl.textContent = m.level;
+  $('m-status').innerHTML = '<span class="text-brand-600">' + t('memory_observing') + '</span>';
+  await sleep(500);
+  for (var i = 0; i < m.sequence.length; i++) {
+    flashMemoryCell(m.sequence[i]);
+    await sleep(700);
+  }
+  m.inputLocked = false;
+  $('m-status').innerHTML = '<span class="text-emerald-600">' + t('memory_your_turn') + '</span>';
+}
+
+function flashMemoryCell(idx) {
+  var cell = $('m-cell-' + idx);
+  if (!cell) return;
+  cell.classList.add('flash');
+  setTimeout(function() {
+    if (cell) cell.classList.remove('flash');
+  }, 350);
+}
+
+function handleMemoryClick(idx) {
+  var m = state.memory;
+  if (!m.playing || m.inputLocked) return;
+  flashMemoryCell(idx);
+  if (idx === m.sequence[m.playerIndex]) {
+    m.playerIndex++;
+    if (m.playerIndex >= m.sequence.length) {
+      m.inputLocked = true;
+      m.level++;
+      $('m-status').innerHTML = '<span class="text-blue-600">' + t('memory_correct') + '</span>';
+      setTimeout(function() { nextMemoryLevel(); }, 900);
+    }
+  } else {
+    m.playing = false;
+    m.inputLocked = true;
+    var finalLevel = m.level - 1;
+    if (finalLevel > m.best) {
+      m.best = finalLevel;
+      var bestEl = $('m-best');
+      if (bestEl) bestEl.textContent = m.best;
+      updateSidebarStats();
+    }
+    $('m-status').innerHTML = '<span class="text-red-500">' + t('memory_game_over', {level: finalLevel}) + '</span>';
+    $('m-start-btn').textContent = t('memory_retry');
+    $('m-start-btn').classList.remove('hidden');
+    var cell = $('m-cell-' + idx);
+    if (cell) {
+      cell.classList.add('wrong');
+      setTimeout(function() {
+        if (cell) cell.classList.remove('wrong');
+      }, 400);
+    }
+  }
+}
+
+// ===================== COLORBLIND GAME =====================
+function renderColorblind() {
+  var canvas = $('test-canvas');
+  canvas.innerHTML = '<div class="absolute inset-0 flex flex-col items-center justify-center p-4 sm:p-6 bg-surface-100 overflow-y-auto">' +
+    '<div class="flex items-center gap-8 sm:gap-12 mb-6 sm:mb-8">' +
+      '<div class="text-center"><div class="text-[10px] text-surface-400 uppercase tracking-wider mb-1">' + t('score') + '</div><div id="c-score" class="text-3xl sm:text-4xl font-mono font-bold text-emerald-600">0</div></div>' +
+      '<div class="text-center"><div class="text-[10px] text-surface-400 uppercase tracking-wider mb-1">' + t('time') + '</div><div id="c-time" class="text-3xl sm:text-4xl font-mono font-bold text-surface-700">60</div></div>' +
+    '</div>' +
+    '<div id="c-grid" class="grid gap-2 sm:gap-3 mb-6 sm:mb-8 transition-all w-full max-w-sm px-4"></div>' +
+    '<div id="c-status" class="text-center mb-4 sm:mb-6 h-6 sm:h-8 text-sm sm:text-lg font-medium text-surface-500">' + t('colorblind_start') + '</div>' +
+    '<button id="c-start-btn" onclick="startColorblind()" class="test-btn bg-emerald-600 text-white hover:bg-emerald-700">' + t('colorblind_start') + '</button>' +
+  '</div>';
+}
+
+function generateColorblindGrid() {
+  var c = state.colorblind;
+  var grid = $('c-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  var baseSize = Math.min(2 + Math.floor(c.score / 4), 8);
+  c.gridSize = baseSize;
+  var total = baseSize * baseSize;
+  var diffIndex = random(0, total - 1);
+  var h = random(0, 360);
+  var s = random(60, 90);
+  var l = random(40, 60);
+  var diffAmount = Math.max(6, 32 - c.score * 1.2);
+  var diffDir = Math.random() > 0.5 ? 1 : -1;
+  grid.style.gridTemplateColumns = 'repeat(' + baseSize + ', minmax(0, 1fr))';
+  for (var i = 0; i < total; i++) {
+    var cell = document.createElement('button');
+    var isDiff = i === diffIndex;
+    var cellH = isDiff ? (h + diffAmount * diffDir + 360) % 360 : h;
+    var cellS = isDiff ? Math.max(30, s - 8) : s;
+    var cellL = isDiff ? l : l;
+    cell.style.backgroundColor = 'hsl(' + cellH + ', ' + cellS + '%, ' + cellL + '%)';
+    cell.className = 'grid-cell aspect-square rounded-lg sm:rounded-xl';
+    cell.onclick = (function(isD, el){ return function(){ handleColorblindClick(isD, el); }; })(isDiff, cell);
+    grid.appendChild(cell);
+  }
+  c.difficulty = diffAmount;
+}
+
+function handleColorblindClick(isCorrect, cell) {
+  var c = state.colorblind;
+  if (!c.running) return;
+  if (isCorrect) {
+    c.score++;
+    $('c-score').textContent = c.score;
+    $('c-status').innerHTML = '<span class="text-emerald-600">' + t('colorblind_correct') + '</span>';
+    cell.style.transform = 'scale(0.95)';
+    setTimeout(function() { generateColorblindGrid(); }, 150);
+  } else {
+    c.timeLeft = Math.max(0, c.timeLeft - 3);
+    $('c-time').textContent = c.timeLeft;
+    $('c-status').innerHTML = '<span class="text-red-500">' + t('colorblind_wrong') + '</span>';
+    cell.classList.add('shake');
+    cell.style.borderColor = '#ef4444';
+    setTimeout(function() { cell.classList.remove('shake'); cell.style.borderColor = 'transparent'; }, 500);
+  }
+}
+
+function startColorblind() {
+  var c = state.colorblind;
+  c.score = 0;
+  c.timeLeft = 60;
+  c.running = true;
+  $('c-score').textContent = '0';
+  $('c-time').textContent = '60';
+  $('c-time').classList.remove('text-red-500');
+  $('c-start-btn').classList.add('hidden');
+  $('c-status').innerHTML = '<span class="text-emerald-600">' + t('colorblind_find') + '</span>';
+  generateColorblindGrid();
+  c.timer = setInterval(function() {
+    c.timeLeft--;
+    $('c-time').textContent = c.timeLeft;
+    if (c.timeLeft <= 10) $('c-time').classList.add('text-red-500');
+    if (c.timeLeft <= 0) endColorblind();
+  }, 1000);
+}
+
+function endColorblind() {
+  var c = state.colorblind;
+  c.running = false;
+  clearInterval(c.timer);
+  if (c.score > c.best) {
+    c.best = c.score;
+    updateSidebarStats();
+  }
+  $('c-status').innerHTML = '<span class="text-amber-600">' + t('colorblind_timeup', {score: c.score}) + '</span>';
+  $('c-start-btn').textContent = t('colorblind_retry');
+  $('c-start-btn').classList.remove('hidden');
+  $('c-grid').innerHTML = '';
+}
+
+// ===================== NUMBER MEMORY =====================
+function renderNumber() {
+  var canvas = $('test-canvas');
+  canvas.innerHTML = '<div class="absolute inset-0 flex flex-col items-center justify-center p-4 sm:p-6 bg-surface-100 overflow-y-auto">' +
+    '<div class="flex items-center gap-8 sm:gap-12 mb-6 sm:mb-10">' +
+      '<div class="text-center"><div class="text-[10px] text-surface-400 uppercase tracking-wider mb-1">' + t('level') + '</div><div id="n-level" class="text-3xl sm:text-4xl font-mono font-bold text-amber-600">1</div></div>' +
+      '<div class="text-center"><div class="text-[10px] text-surface-400 uppercase tracking-wider mb-1">' + t('best') + '</div><div id="n-best" class="text-3xl sm:text-4xl font-mono font-bold text-surface-700">' + state.number.best + '</div></div>' +
+    '</div>' +
+    '<div id="n-display-area" class="mb-4 sm:mb-6 min-h-[100px] sm:min-h-[160px] flex items-center justify-center flex-col">' +
+      '<div id="n-number" class="number-flash text-5xl sm:text-6xl md:text-8xl text-surface-800 tracking-[0.2em]"></div>' +
+      '<div id="n-countdown" class="mt-4 sm:mt-6 h-2 w-48 sm:w-64 bg-surface-300 rounded-full overflow-hidden hidden">' +
+        '<div id="n-countdown-bar" class="h-full bg-amber-500 transition-all duration-100 ease-linear" style="width:100%"></div>' +
+      '</div>' +
+    '</div>' +
+    '<div id="n-input-area" class="hidden w-full max-w-md px-4 mb-6 sm:mb-8">' +
+      '<input type="text" id="n-input" inputmode="numeric" pattern="[0-9]*" class="w-full bg-white border border-surface-300 rounded-2xl px-4 sm:px-6 py-3 sm:py-5 text-2xl sm:text-3xl font-mono text-center text-surface-800 placeholder-surface-400 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-200 transition-all" placeholder="' + t('number_input') + '" autocomplete="off">' +
+    '</div>' +
+    '<div id="n-status" class="text-center mb-4 sm:mb-6 h-6 sm:h-8 text-sm sm:text-lg font-medium text-surface-500">' + t('number_start') + '</div>' +
+    '<button id="n-start-btn" onclick="startNumber()" class="test-btn bg-amber-500 text-white hover:bg-amber-600">' + t('number_start') + '</button>' +
+  '</div>';
+  var input = $('n-input');
+  if (input) {
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') checkNumberAnswer();
+    });
+  }
+}
+
+async function startNumber() {
+  var n = state.number;
+  n.level = 1;
+  n.playing = true;
+  n.phase = 'showing';
+  $('n-start-btn').classList.add('hidden');
+  $('n-input-area').classList.add('hidden');
+  $('n-status').innerHTML = '<span class="text-amber-600">' + t('number_remember') + '</span>';
+  await sleep(800);
+  nextNumberLevel();
+}
+
+async function nextNumberLevel() {
+  var n = state.number;
+  n.phase = 'showing';
+  var digits = n.level + 2;
+  n.sequence = '';
+  for (var i = 0; i < digits; i++) n.sequence += random(0, 9);
+  $('n-level').textContent = n.level;
+  $('n-input-area').classList.add('hidden');
+  $('n-input').value = '';
+  $('n-status').innerHTML = '<span class="text-amber-600">' + t('number_remember') + '</span>';
+
+  var display = $('n-number');
+  display.textContent = n.sequence;
+  display.classList.add('count-in');
+
+  var baseTime = 3000;
+  var timePerDigit = 1000;
+  var levelBonus = Math.min(n.level * 200, 2000);
+  var showTime = baseTime + (digits * timePerDigit) + levelBonus;
+
+  var countdownBar = $('n-countdown-bar');
+  var countdownContainer = $('n-countdown');
+  countdownContainer.classList.remove('hidden');
+  countdownBar.style.width = '100%';
+  countdownBar.style.transition = 'none';
+  countdownBar.offsetHeight;
+  countdownBar.style.transition = 'width ' + (showTime / 1000) + 's linear';
+  countdownBar.style.width = '0%';
+
+  await sleep(showTime);
+
+  display.textContent = '';
+  display.classList.remove('count-in');
+  countdownContainer.classList.add('hidden');
+  $('n-status').innerHTML = '<span class="text-surface-500">' + t('number_input') + '</span>';
+  $('n-input-area').classList.remove('hidden');
+  $('n-input').focus();
+  n.phase = 'input';
+}
+
+function checkNumberAnswer() {
+  var n = state.number;
+  if (n.phase !== 'input') return;
+  var input = $('n-input').value.trim();
+  if (input === n.sequence) {
+    n.level++;
+    $('n-status').innerHTML = '<span class="text-emerald-600">' + t('number_correct') + '</span>';
+    $('n-input-area').classList.add('hidden');
+    setTimeout(function() { nextNumberLevel(); }, 800);
+  } else {
+    n.playing = false;
+    var finalLevel = n.level - 1;
+    if (finalLevel > n.best) {
+      n.best = finalLevel;
+      $('n-best').textContent = n.best;
+      updateSidebarStats();
+    }
+    $('n-status').innerHTML = '<span class="text-red-500">' + t('number_wrong', {answer: n.sequence, level: finalLevel}) + '</span>';
+    $('n-input-area').classList.add('hidden');
+    $('n-start-btn').textContent = t('number_retry');
+    $('n-start-btn').classList.remove('hidden');
+  }
+}
+
+// ===================== STROOP GAME =====================
+var STROOP_COLORS = [
+  { name: '红', name_en: 'Red', name_ja: '赤', name_ko: '빨강', name_es: 'Rojo', name_de: 'Rot',
+    class: 'text-red-500', value: 'red', bg: '#ef4444' },
+  { name: '绿', name_en: 'Green', name_ja: '緑', name_ko: '초록', name_es: 'Verde', name_de: 'Grün',
+    class: 'text-emerald-500', value: 'green', bg: '#10b981' },
+  { name: '蓝', name_en: 'Blue', name_ja: '青', name_ko: '파랑', name_es: 'Azul', name_de: 'Blau',
+    class: 'text-blue-500', value: 'blue', bg: '#3b82f6' },
+  { name: '黄', name_en: 'Yellow', name_ja: '黄', name_ko: '노랑', name_es: 'Amarillo', name_de: 'Gelb',
+    class: 'text-yellow-400', value: 'yellow', bg: '#facc15' },
+  { name: '紫', name_en: 'Purple', name_ja: '紫', name_ko: '보라', name_es: 'Morado', name_de: 'Lila',
+    class: 'text-purple-500', value: 'purple', bg: '#a855f7' },
+  { name: '橙', name_en: 'Orange', name_ja: '橙', name_ko: '주황', name_es: 'Naranja', name_de: 'Orange',
+    class: 'text-orange-500', value: 'orange', bg: '#f97316' }
+];
+
+function getColorName(color) {
+  switch(currentLang) {
+    case 'en': return color.name_en;
+    case 'ja': return color.name_ja;
+    case 'ko': return color.name_ko;
+    case 'es': return color.name_es;
+    case 'de': return color.name_de;
+    default: return color.name;
+  }
+}
+
+function renderStroop() {
+  var canvas = $('test-canvas');
+  canvas.innerHTML = '<div class="absolute inset-0 flex flex-col items-center justify-center p-4 sm:p-6 bg-surface-100 overflow-y-auto">' +
+    '<div class="flex items-center gap-6 sm:gap-12 mb-6 sm:mb-8">' +
+      '<div class="text-center"><div class="text-[10px] text-surface-400 uppercase tracking-wider mb-1">' + t('score') + '</div><div id="s-score" class="text-3xl sm:text-4xl font-mono font-bold text-red-500">0</div></div>' +
+      '<div class="text-center"><div class="text-[10px] text-surface-400 uppercase tracking-wider mb-1">' + t('time') + '</div><div id="s-time" class="text-3xl sm:text-4xl font-mono font-bold text-surface-700">45</div></div>' +
+      '<div class="text-center"><div class="text-[10px] text-surface-400 uppercase tracking-wider mb-1">' + t('best') + '</div><div id="s-best" class="text-3xl sm:text-4xl font-mono font-bold text-amber-600">' + state.stroop.best + '</div></div>' +
+    '</div>' +
+    '<div id="s-word-area" class="mb-6 sm:mb-10 min-h-[80px] sm:min-h-[120px] flex items-center justify-center">' +
+      '<div id="s-word" class="stroop-text text-5xl sm:text-7xl md:text-9xl select-none"></div>' +
+    '</div>' +
+    '<div id="s-buttons" class="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-4 w-full max-w-xl px-4 mb-6 sm:mb-8"></div>' +
+    '<div id="s-status" class="text-center mb-4 sm:mb-6 h-6 sm:h-8 text-sm sm:text-lg font-medium text-surface-500">' + t('stroop_start') + '</div>' +
+    '<button id="s-start-btn" onclick="startStroop()" class="test-btn bg-red-500 text-white hover:bg-red-600">' + t('stroop_start') + '</button>' +
+  '</div>';
+}
+
+function startStroop() {
+  var s = state.stroop;
+  s.score = 0;
+  s.timeLeft = 45;
+  s.running = true;
+  $('s-score').textContent = '0';
+  $('s-time').textContent = '45';
+  $('s-time').classList.remove('text-red-500');
+  $('s-start-btn').classList.add('hidden');
+  $('s-status').innerHTML = '<span class="text-red-500">' + t('stroop_hint') + '</span>';
+  nextStroopRound();
+  s.timer = setInterval(function() {
+    s.timeLeft--;
+    $('s-time').textContent = s.timeLeft;
+    if (s.timeLeft <= 10) $('s-time').classList.add('text-red-500');
+    if (s.timeLeft <= 0) endStroop();
+  }, 1000);
+}
+
+function nextStroopRound() {
+  var s = state.stroop;
+  if (!s.running) return;
+  var textIdx = random(0, STROOP_COLORS.length - 1);
+  var colorIdx = random(0, STROOP_COLORS.length - 1);
+  if (Math.random() < 0.7) {
+    while (colorIdx === textIdx) colorIdx = random(0, STROOP_COLORS.length - 1);
+  }
+  var textColor = STROOP_COLORS[textIdx];
+  var inkColor = STROOP_COLORS[colorIdx];
+  s.currentAnswer = inkColor.value;
+  var wordEl = $('s-word');
+  wordEl.textContent = getColorName(textColor);
+  wordEl.style.color = inkColor.bg;
+  wordEl.classList.add('count-in');
+  setTimeout(function() { wordEl.classList.remove('count-in'); }, 400);
+  var buttons = $('s-buttons');
+  buttons.innerHTML = '';
+  var shuffled = STROOP_COLORS.slice().sort(function() { return Math.random() - 0.5; });
+  shuffled.forEach(function(color) {
+    var btn = document.createElement('button');
+    btn.className = 'color-btn text-sm sm:text-base';
+    btn.innerHTML = '<span class="inline-block w-3 h-3 sm:w-4 sm:h-4 rounded-full shrink-0" style="background:' + color.bg + '"></span><span class="truncate">' + getColorName(color) + '</span>';
+    btn.onclick = (function(val, el){ return function(){ handleStroopClick(val, el); }; })(color.value, btn);
+    buttons.appendChild(btn);
+  });
+}
+
+function handleStroopClick(value, btn) {
+  var s = state.stroop;
+  if (!s.running) return;
+  if (value === s.currentAnswer) {
+    s.score++;
+    $('s-score').textContent = s.score;
+    btn.style.borderColor = '#10b981';
+    btn.style.background = '#ecfdf5';
+    $('s-status').innerHTML = '<span class="text-emerald-600">' + t('stroop_correct') + '</span>';
+    setTimeout(function() { nextStroopRound(); }, 300);
+  } else {
+    s.timeLeft = Math.max(0, s.timeLeft - 2);
+    $('s-time').textContent = s.timeLeft;
+    btn.classList.add('shake');
+    btn.style.borderColor = '#ef4444';
+    $('s-status').innerHTML = '<span class="text-red-500">' + t('stroop_wrong') + '</span>';
+    setTimeout(function() { btn.classList.remove('shake'); btn.style.borderColor = '#e8eaed'; }, 500);
+  }
+}
+
+function endStroop() {
+  var s = state.stroop;
+  s.running = false;
+  clearInterval(s.timer);
+  $('s-status').innerHTML = '<span class="text-amber-600">' + t('stroop_timeup', {score: s.score}) + '</span>';
+  $('s-start-btn').textContent = t('stroop_retry');
+  $('s-start-btn').classList.remove('hidden');
+  $('s-buttons').innerHTML = '';
+  $('s-word').textContent = '';
+  if (s.score > s.best) {
+    s.best = s.score;
+    $('s-best').textContent = s.best;
+    updateSidebarStats();
+  }
+}
+
+// ===================== AUDIO SPATIAL GAME =====================
+function renderAudio() {
+  var canvas = $('test-canvas');
+  canvas.innerHTML = '<div class="absolute inset-0 flex flex-col items-center justify-center p-4 sm:p-6 bg-surface-100 overflow-y-auto">' +
+    '<div class="flex items-center gap-6 sm:gap-12 mb-6 sm:mb-8">' +
+      '<div class="text-center"><div class="text-[10px] text-surface-400 uppercase tracking-wider mb-1">' + t('score') + '</div><div id="a-score" class="text-3xl sm:text-4xl font-mono font-bold text-violet-600">0</div></div>' +
+      '<div class="text-center"><div class="text-[10px] text-surface-400 uppercase tracking-wider mb-1">' + t('best') + '</div><div id="a-best" class="text-3xl sm:text-4xl font-mono font-bold text-surface-700">' + state.audio.best + '</div></div>' +
+      '<div class="text-center"><div class="text-[10px] text-surface-400 uppercase tracking-wider mb-1">' + t('difficulty') + '</div><div id="a-diff" class="text-3xl sm:text-4xl font-mono font-bold text-amber-600">1</div></div>' +
+    '</div>' +
+    '<div id="a-visualizer" class="flex items-end justify-center gap-1 h-16 sm:h-20 mb-6 sm:mb-10 opacity-0 transition-opacity duration-300">' +
+      Array(12).fill(0).map(function(_,i) { return '<div class="audio-bar" style="--accent-color:#6366f1;animation-delay:' + (i*0.05) + 's;height:8px"></div>'; }).join('') +
+    '</div>' +
+    '<div id="a-word-area" class="mb-6 sm:mb-10 min-h-[60px] sm:min-h-[80px] flex items-center justify-center">' +
+      '<div id="a-hint" class="text-xl sm:text-2xl text-surface-400">' + t('audio_hint') + '</div>' +
+    '</div>' +
+    '<div id="a-buttons" class="flex gap-3 sm:gap-6 mb-6 sm:mb-8">' +
+      '<button id="a-btn-left" onclick="handleAudioClick(1)" class="px-6 sm:px-10 py-3 sm:py-5 rounded-xl sm:rounded-2xl bg-white border border-surface-200 hover:border-violet-300 hover:bg-surface-50 transition-all active:scale-95 flex flex-col items-center gap-1 sm:gap-2 min-w-[100px] sm:min-w-[140px] shadow-sm">' +
+        '<svg class="w-7 h-7 sm:w-10 sm:h-10 text-surface-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>' +
+        '<span class="text-sm sm:text-base font-medium text-surface-700">' + t('audio_left') + '</span>' +
+      '</button>' +
+      '<button id="a-btn-play" onclick="playAudioRound()" class="px-6 sm:px-10 py-3 sm:py-5 rounded-xl sm:rounded-2xl bg-violet-600 hover:bg-violet-700 text-white transition-all active:scale-95 flex flex-col items-center gap-1 sm:gap-2 min-w-[100px] sm:min-w-[140px] shadow-md">' +
+        '<svg class="w-7 h-7 sm:w-10 sm:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>' +
+        '<span class="text-sm sm:text-base font-medium">' + t('audio_play') + '</span>' +
+      '</button>' +
+      '<button id="a-btn-right" onclick="handleAudioClick(2)" class="px-6 sm:px-10 py-3 sm:py-5 rounded-xl sm:rounded-2xl bg-white border border-surface-200 hover:border-violet-300 hover:bg-surface-50 transition-all active:scale-95 flex flex-col items-center gap-1 sm:gap-2 min-w-[100px] sm:min-w-[140px] shadow-sm">' +
+        '<svg class="w-7 h-7 sm:w-10 sm:h-10 text-surface-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>' +
+        '<span class="text-sm sm:text-base font-medium text-surface-700">' + t('audio_right') + '</span>' +
+      '</button>' +
+    '</div>' +
+    '<div id="a-status" class="text-center mb-4 h-6 sm:h-8 text-sm sm:text-lg font-medium text-surface-500">' + t('headphone_tip') + '</div>' +
+  '</div>';
+}
+
+function initAudioContext() {
+  if (!state.audio.audioCtx) {
+    state.audio.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (state.audio.audioCtx.state === 'suspended') {
+    state.audio.audioCtx.resume();
+  }
+}
+
+function playTone(freq, duration, pan, startTime, gainVal) {
+  var ctx = state.audio.audioCtx;
+  var osc = ctx.createOscillator();
+  var gain = ctx.createGain();
+  var panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+  osc.type = 'sine';
+  osc.frequency.value = freq;
+  if (panner) {
+    panner.pan.value = pan;
+    osc.connect(panner);
+    panner.connect(gain);
+  } else {
+    osc.connect(gain);
+  }
+  gain.connect(ctx.destination);
+  gainVal = gainVal || 0.3;
+  gain.gain.setValueAtTime(gainVal, startTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+  osc.start(startTime);
+  osc.stop(startTime + duration);
+}
+
+function playAudioRound() {
+  initAudioContext();
+  var a = state.audio;
+  a.playing = true;
+  a.phase = 'playing';
+
+  var difficulty = Math.floor(a.score / 3);
+  a.difficulty = difficulty;
+
+  var panValues = [0.9, 0.9, 0.6, 0.6, 0.3, 0.3, 0.15, 0.15, 0.08, 0.08];
+  var panAmount = panValues[Math.min(difficulty, panValues.length - 1)];
+
+  var centerMix = difficulty >= 6 ? 0.15 : 0;
+  var mainGain = difficulty >= 6 ? 0.25 : 0.3;
+
+  var isLeft = Math.random() > 0.5;
+  a.currentDir = isLeft ? 1 : 2;
+  var pan = isLeft ? -panAmount : panAmount;
+
+  $('a-diff').textContent = difficulty + 1;
+  var viz = $('a-visualizer');
+  if (viz) viz.style.opacity = '1';
+  $('a-hint').textContent = t('audio_listening');
+  $('a-hint').className = 'text-xl sm:text-2xl text-violet-600';
+  $('a-status').innerHTML = '<span class="text-violet-600">' + t('audio_playing') + '</span>';
+
+  var ctx = a.audioCtx;
+  var now = ctx.currentTime;
+
+  playTone(440, 0.3, pan, now, mainGain);
+  playTone(554, 0.3, pan, now + 0.35, mainGain);
+  playTone(659, 0.4, pan, now + 0.7, mainGain);
+
+  if (centerMix > 0) {
+    playTone(440, 0.3, 0, now, centerMix);
+    playTone(554, 0.3, 0, now + 0.35, centerMix);
+    playTone(659, 0.4, 0, now + 0.7, centerMix);
+  }
+
+  setTimeout(function() {
+    if (viz) viz.style.opacity = '0';
+    $('a-hint').textContent = t('audio_choose');
+    $('a-hint').className = 'text-xl sm:text-2xl text-surface-800';
+    $('a-status').innerHTML = '<span class="text-surface-500">' + t('audio_choose_dir') + '</span>';
+    a.phase = 'waiting';
+  }, 1500);
+}
+
+function handleAudioClick(dir) {
+  var a = state.audio;
+  if (a.phase !== 'waiting') {
+    if (a.phase === 'idle') {
+      $('a-status').innerHTML = '<span class="text-amber-600">' + t('audio_first_play') + '</span>';
+    }
+    return;
+  }
+  if (dir === a.currentDir) {
+    a.score++;
+    $('a-score').textContent = a.score;
+    $('a-status').innerHTML = '<span class="text-emerald-600">' + t('audio_correct') + '</span>';
+    var btn = dir === 1 ? $('a-btn-left') : $('a-btn-right');
+    btn.style.borderColor = '#10b981';
+    btn.style.background = '#ecfdf5';
+    setTimeout(function() {
+      btn.style.borderColor = '#e8eaed';
+      btn.style.background = 'white';
+      playAudioRound();
+    }, 600);
+  } else {
+    a.playing = false;
+    a.phase = 'idle';
+    if (a.score > a.best) {
+      a.best = a.score;
+      $('a-best').textContent = a.best;
+      updateSidebarStats();
+    }
+    var dirText = a.currentDir === 1 ? t('audio_left') : t('audio_right');
+    $('a-status').innerHTML = '<span class="text-red-500">' + t('audio_wrong', {dir: dirText, score: a.score}) + '</span>';
+    a.score = 0;
+    $('a-score').textContent = '0';
+    var btn = dir === 1 ? $('a-btn-left') : $('a-btn-right');
+    btn.classList.add('shake');
+    btn.style.borderColor = '#ef4444';
+    setTimeout(function() { btn.classList.remove('shake'); btn.style.borderColor = '#e8eaed'; }, 500);
+  }
+}
+
+// ===================== INIT =====================
+window.addEventListener('DOMContentLoaded', function() {
+  switchMode('reaction');
+});
+</script>
+
+</body>
+</html>
